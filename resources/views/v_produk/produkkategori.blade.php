@@ -42,7 +42,7 @@
                 <div class="product-body">
                     <h3 class="product-price"> Rp. {{ number_format($row->harga, 0, ',', '.') }} <span class="product-old-price">{{ $row->kategori->nama_kategori ?? 'Lainnya' }}</span></h3>
 
-                    <h2 class="product-name"><a href="#">{{ $row->nama_produk }}</a></h2>
+                    <h2 class="product-name"><a href="{{ route('produk.detail', $row->id) }}">{{ $row->nama_produk }}</a></h2>
                     <form action="{{ route('order.addToCart', $row->id) }}" method="post" style="display: block;" title="Pesan Ke Aplikasi">
                         @csrf
                         <div class="product-quantity">
@@ -54,11 +54,8 @@
                             </div>
                         </div>
                         <div class="product-btns">
-                            <a href="{{ route('produk.detail', $row->id) }}" title="Detail Produk">
-                                <button type="button" class="main-btn icon-btn"><i class="fa fa-search-plus"></i></button>
-                            </a>
-                                <button type="button" class="primary-btn add-to-cart" onclick="event.preventDefault(); var q = document.getElementById('quantity-{{ $row->id }}').value || 1; window.location.href='{{ route('order.addToCart.get', $row->id) }}?quantity='+q;"><i
-                                    class="fa fa-shopping-cart"></i> Pesan</button>
+                            <a class="main-btn icon-btn" href="{{ route('produk.detail', $row->id) }}" title="Detail Produk"><i class="fa fa-search-plus"></i></a>
+                            <button type="submit" class="primary-btn add-to-cart"><i class="fa fa-shopping-cart"></i> Pesan</button>
                         </div>
                     </form>
                 </div>

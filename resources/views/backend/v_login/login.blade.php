@@ -153,7 +153,7 @@
                                 <div class="col-12">
                                     <a
                                         class="btn btn-success"
-                                        href="#"
+                                        href="javascript:void(0)"
                                         id="to-login"
                                         name="action">Back To Login</a>
                                     <button
