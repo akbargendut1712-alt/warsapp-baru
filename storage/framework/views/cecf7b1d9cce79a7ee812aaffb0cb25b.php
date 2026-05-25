@@ -35,7 +35,9 @@
                         <span class="sale"><?php echo e($row->kategori->nama_kategori ?? 'Lainnya'); ?></span>
                     </div>
 
-                    <a class="main-btn quick-view" href="<?php echo e(route('produk.detail', $row->id)); ?>"><i class="fa fa-search-plus"></i> Detail Produk</a>
+                    <a href="<?php echo e(route('produk.detail', $row->id)); ?>">
+                        <button class="main-btn quick-view"><i class="fa fa-search-plus"></i> Detail Produk</button>
+                    </a>
                     <?php
                         $imagePath = $productImageMap[$row->nama_produk] ?? $menuImages[$loop->index % count($menuImages)];
                     ?>
@@ -44,13 +46,15 @@
                 <div class="product-body">
                     <h3 class="product-price"> Rp. <?php echo e(number_format($row->harga, 0, ',', '.')); ?> <span class="product-old-price"><?php echo e($row->kategori->nama_kategori ?? 'Lainnya'); ?></span></h3>
 
-                    <h2 class="product-name"><a href="<?php echo e(route('produk.detail', $row->id)); ?>"><?php echo e($row->nama_produk); ?></a></h2>
+                    <h2 class="product-name"><a href="#"><?php echo e($row->nama_produk); ?></a></h2>
                     <div class="product-btns">
-                        <a class="main-btn icon-btn" href="<?php echo e(route('produk.detail', $row->id)); ?>" title="Detail Produk"><i class="fa fa-search-plus"></i></a>
+                        <a href="<?php echo e(route('produk.detail', $row->id)); ?>" title="Detail Produk">
+                            <button class="main-btn icon-btn"><i class="fa fa-search-plus"></i></button>
+                        </a>
                         <form action="<?php echo e(route('order.addToCart', $row->id)); ?>" method="post"
                             style="display: inline-block;" title="Pesan Ke Aplikasi">
                             <?php echo csrf_field(); ?>
-                            <button type="submit" class="primary-btn add-to-cart"><i
+                            <button type="button" class="primary-btn add-to-cart" onclick="event.preventDefault(); window.location.href='<?php echo e(route('order.addToCart.get', $row->id)); ?>';"><i
                                     class="fa fa-shopping-cart"></i> Pesan</button>
                         </form>
                     </div>

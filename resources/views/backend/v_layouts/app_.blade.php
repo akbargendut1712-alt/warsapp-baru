@@ -8,9 +8,9 @@
 </head>
 
 <body>
-    <a href="{{ route('backend.beranda') }}">Beranda</a> |
-    <a href="{{ route('backend.customer.index') }}">User</a> |
-    <a href="javascript:void(0)" onclick="event.preventDefault(); document.getElementById('keluar-app').submit();">Keluar</a>
+    <a href="#">Beranda</a> |
+    <a href="#">User</a> |
+    <a href="#" onclick="event.preventDefault(); document.getElementById('keluar-app').submit();">Keluar</a>
     <p></p>
     <!-- @yieldAwal -->
     @yield('content')

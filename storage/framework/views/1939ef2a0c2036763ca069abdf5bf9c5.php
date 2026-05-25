@@ -113,7 +113,7 @@
                 <div class="pull-left">
                     <!-- Logo -->
                     <div class="header-logo">
-                        <a class="logo" href="<?php echo e(route('beranda')); ?>">
+                        <a class="logo" href="#">
                             <img src="<?php echo e(asset('image/warso.jpeg')); ?>" alt="WarsoFarm Logo">
                         </a>
                     </div>
@@ -182,7 +182,7 @@
                                 <li><a href="<?php echo e(route('customer.akun', ['id' => Auth::user()->id])); ?>"><i class="fa fa-user-o"></i> Akun Saya</a></li>
                                 <li><a href="<?php echo e(route('order.history')); ?>"><i class="fa fa-check"></i> History</a></li>
                                 <li>
-                                    <a href="javascript:void(0)" onclick="event.preventDefault(); document.getElementById('keluar-app').submit();"><i class="fa fa-power-off"></i> Keluar</a>
+                                    <a href="#" onclick="event.preventDefault(); document.getElementById('keluar-app').submit();"><i class="fa fa-power-off"></i> Keluar</a>
                                     <!-- form keluar app -->
                                     <form id="keluar-app" action="<?php echo e(route('logout')); ?>" method="POST" class="d-none">
                                         <?php echo csrf_field(); ?>
@@ -449,7 +449,7 @@
                     <div class="footer">
                         <!-- footer logo -->
                         <div class="footer-logo">
-                            <a class="logo" href="<?php echo e(route('beranda')); ?>">
+                            <a class="logo" href="#">
                                 <img src="<?php echo e(asset('image/warso.jpeg')); ?>" alt="WarsoFarm Logo">
                             </a>
                         </div>
@@ -459,11 +459,11 @@
 
                         <!-- footer social -->
                         <ul class="footer-social">
-                            <li><a href="javascript:void(0)"><i class="fa fa-facebook"></i></a></li>
-                            <li><a href="javascript:void(0)"><i class="fa fa-twitter"></i></a></li>
-                            <li><a href="javascript:void(0)"><i class="fa fa-instagram"></i></a></li>
-                            <li><a href="javascript:void(0)"><i class="fa fa-google-plus"></i></a></li>
-                            <li><a href="javascript:void(0)"><i class="fa fa-pinterest"></i></a></li>
+                            <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                            <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                            <li><a href="#"><i class="fa fa-instagram"></i></a></li>
+                            <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                            <li><a href="#"><i class="fa fa-pinterest"></i></a></li>
                         </ul>
                         <!-- /footer social -->
                     </div>
@@ -475,11 +475,11 @@
                     <div class="footer">
                         <h3 class="footer-header">My Account</h3>
                         <ul class="list-links">
-                            <li><?php if(Auth::check()): ?><a href="<?php echo e(route('customer.akun', ['id' => Auth::user()->id])); ?>">My Account</a><?php else: ?><a href="<?php echo e(route('auth.redirect')); ?>">My Account</a><?php endif; ?></li>
-                            <li><a href="<?php echo e(route('produk.all')); ?>">My Wishlist</a></li>
-                            <li><a href="<?php echo e(route('produk.all')); ?>">Compare</a></li>
-                            <li><a href="<?php echo e(route('order.cart')); ?>">Checkout</a></li>
-                            <li><a href="<?php echo e(route('auth.redirect')); ?>">Login</a></li>
+                            <li><a href="#">My Account</a></li>
+                            <li><a href="#">My Wishlist</a></li>
+                            <li><a href="#">Compare</a></li>
+                            <li><a href="#">Checkout</a></li>
+                            <li><a href="#">Login</a></li>
                         </ul>
                     </div>
                 </div>
@@ -492,10 +492,10 @@
                     <div class="footer">
                         <h3 class="footer-header">Customer Service</h3>
                         <ul class="list-links">
-                            <li><a href="<?php echo e(route('hubungi')); ?>">About Us</a></li>
-                            <li><a href="<?php echo e(route('hubungi')); ?>">Shiping & Return</a></li>
-                            <li><a href="<?php echo e(route('hubungi')); ?>">Shiping Guide</a></li>
-                            <li><a href="<?php echo e(route('hubungi')); ?>">FAQ</a></li>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Shiping & Return</a></li>
+                            <li><a href="#">Shiping Guide</a></li>
+                            <li><a href="#">FAQ</a></li>
                         </ul>
                     </div>
                 </div>

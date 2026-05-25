@@ -101,7 +101,7 @@
                         @if(!empty($paket['id']))
                             <form action="{{ route('order.addToCart', $paket['id']) }}" method="post" class="paketan-add">
                                 @csrf
-                                <button type="submit" class="primary-btn paketan-cart">Pesan</button>
+                                <button type="button" class="primary-btn paketan-cart" onclick="event.preventDefault(); window.location.href='{{ route('order.addToCart.get', $paket['id']) }}';">Pesan</button>
                             </form>
                         @else
                             <button type="button" class="primary-btn paketan-cart" disabled>Pesan</button>
