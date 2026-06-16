@@ -184,7 +184,29 @@
                         $totalBerat += $item->produk->berat * $item->quantity;
                         @endphp
                         <tr>
-                            <td class="thumb"><img src="{{ asset('storage/img-produk/thumb_sm_' . $item->produk->foto) }}" alt=""></td>
+                            @php
+                                $thumbPath = 'storage/img-produk/thumb_sm_' . ($item->produk->foto ?? '');
+                                $fullPath = 'storage/img-produk/' . ($item->produk->foto ?? '');
+                                if ($item->produk->foto && file_exists(public_path($thumbPath))) {
+                                    $imagePath = $thumbPath;
+                                } elseif ($item->produk->foto && file_exists(public_path($fullPath))) {
+                                    $imagePath = $fullPath;
+                                } else {
+                                    $slugName = \Illuminate\Support\Str::slug($item->produk->nama_produk ?? '');
+                                    $baseImageDir = public_path('frontend/img_produk_baru/Foto Produk');
+                                    $imagePath = 'frontend/img/thumb-product01.jpg';
+                                    if (is_dir($baseImageDir)) {
+                                        foreach (glob($baseImageDir . '/*/*.*') as $file) {
+                                            $candidateName = pathinfo($file, PATHINFO_FILENAME);
+                                            if (\Illuminate\Support\Str::slug($candidateName) === $slugName) {
+                                                $imagePath = 'frontend/img_produk_baru/Foto Produk/' . basename(dirname($file)) . '/' . basename($file);
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                            @endphp
+                            <td class="thumb"><img src="{{ asset($imagePath) }}" alt="{{ $item->produk->nama_produk }}"></td>
                             <td class="details">
                                 <a>{{ $item->produk->nama_produk }}</a>
                                 <ul>

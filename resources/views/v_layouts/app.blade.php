@@ -82,184 +82,127 @@
 </head>
 
 <body>
-    <!-- HEADER -->
-    <header>
-        <!-- top Header -->
-        <div id="top-header">
-            <div class="container">
-                <div class="pull-left">
-                    <span>Selamat datang di Warso Farm — Pesan menu bakar dan minuman segar sekarang!</span>
-                </div>
-            </div>
-        </div>
-        <!-- /top Header -->
-
-        <!-- promo banner -->
-        <div id="promo-banner">
-            <div class="container promo-content">
-                <div class="promo-copy">
-                    <span>Promo Baru</span>
-                    <h2>Warso Farm Spesial: Paket Bakar + Minuman Segar</h2>
-                    <p>Dapatkan hidangan bakar pilihan dengan minuman segar dan harga spesial. Ayo pesan sekarang, sebelum kehabisan!</p>
-                </div>
-                <a href="{{ route('produk.all') }}" class="promo-btn">Pesan Sekarang</a>
-            </div>
-        </div>
-        <!-- /promo banner -->
-
-        <!-- header -->
-        <div id="header">
-            <div class="container">
-                <div class="pull-left">
-                    <!-- Logo -->
-                    <div class="header-logo">
-                        <a class="logo" href="{{ route('beranda') }}">
-                            <img src="{{ asset('image/warso.jpeg') }}" alt="WarsoFarm Logo">
-                        </a>
-                    </div>
-                    <!-- /Logo -->
-                </div>
-                <div class="pull-right">
-                    <ul class="header-btns">
-                        <!-- Cart -->
-                        @php
-                            $cartCount = 0;
-                            if (Auth::check()) {
-                                $customer = \App\Models\Customer::where('user_id', Auth::id())->first();
-                                if ($customer) {
-                                    $pendingOrder = \App\Models\Order::where('customer_id', $customer->id)
-                                        ->where('status', 'pending')
-                                        ->first();
-                                    if ($pendingOrder) {
-                                        $cartCount = $pendingOrder->orderItems()->sum('quantity');
-                                    }
-                                }
-                            }
-                        @endphp
-                        <li class="header-cart">
-                            <a href="{{ route('order.cart') }}">
-                                <div class="header-btns-icon">
-                                    <i class="fa fa-shopping-cart"></i>
-                                    <span class="qty">{{ $cartCount }}</span>
-                                </div>
-                                <strong class="text-uppercase">Keranjang</strong>
-
-                            </a>
-                        </li>
-                        <!-- /Cart -->
-
-                        <!-- Account -->
-                        @if (Auth::check())
-                        @php
-                            $profileImage = asset('storage/img-user/img-default.jpg');
-                            if (Auth::user()->foto) {
-                                if (filter_var(Auth::user()->foto, FILTER_VALIDATE_URL)) {
-                                    // Foto disimpan sebagai URL eksternal
-                                    $profileImage = Auth::user()->foto;
-                                } else {
-                                    // Cek lokasi file lokal: coba folder img-user dulu, lalu img-customer
-                                    $userPath = public_path('storage/img-user/' . Auth::user()->foto);
-                                    $customerPath = public_path('storage/img-customer/' . Auth::user()->foto);
-                                    if (file_exists($userPath)) {
-                                        $profileImage = asset('storage/img-user/' . Auth::user()->foto);
-                                    } elseif (file_exists($customerPath)) {
-                                        $profileImage = asset('storage/img-customer/' . Auth::user()->foto);
-                                    } else {
-                                        // Jika file tidak ditemukan di kedua lokasi, biarkan tetap default
-                                        $profileImage = asset('storage/img-user/img-default.jpg');
-                                    }
-                                }
-                            }
-                        @endphp
-                        <li class="header-account dropdown default-dropdown" style="position: relative;">
-                            <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
-                                <div class="header-btns-icon">
-                                    <img src="{{ $profileImage }}" alt="{{ Auth::user()->nama }}" class="user-avatar">
-                                </div>
-                                <strong class="text-uppercase">{{ Auth::user()->nama }}<i class="fa fa-caret-down"></i></strong>
-                            </a>
-                            <ul class="custom-menu">
-                                <li><a href="{{ route('customer.akun', ['id' => Auth::user()->id]) }}"><i class="fa fa-user-o"></i> Akun Saya</a></li>
-                                <li><a href="{{ route('order.history') }}"><i class="fa fa-check"></i> History</a></li>
-                                <li>
-                                    <a href="javascript:void(0)" onclick="event.preventDefault(); document.getElementById('keluar-app').submit();"><i class="fa fa-power-off"></i> Keluar</a>
-                                    <!-- form keluar app -->
-                                    <form id="keluar-app" action="{{ route('logout') }}" method="POST" class="d-none">
-                                        @csrf
-                                    </form>
-                                    <!-- form keluar app end -->
-                                </li>
-                            </ul>
-                        </li>
-                        @else
-                        <li class="header-account dropdown default-dropdown">
-                            <a href="{{ route('auth.redirect') }}" class="main-btn">Login</a>
-                        </li>
-                        @endif
-                        <!-- /Account -->
-
-
-                        <!-- Mobile nav toggle-->
-                        <li class="nav-toggle">
-                            <button class="nav-toggle-btn main-btn icon-btn"><i class="fa fa-bars"></i></button>
-                        </li>
-                        <!-- / Mobile nav toggle -->
-                    </ul>
-                </div>
-            </div>
-            <!-- header -->
-        </div>
-        <!-- container -->
-    </header>
-    <!-- /HEADER -->
-
     <!-- NAVIGATION -->
     <div id="navigation">
-        <!-- container -->
-        <div class="container">
-            <div id="responsive-nav">
-                @php
-                $kategori = DB::table('kategori')
-                    ->orderBy('nama_kategori', 'asc')
-                    ->get();
-                @endphp
-                @if (request()->segment(1) == '' || request()->segment(1) == 'beranda')
-                <!-- category nav -->
-                <div class="category-nav">
-                    <input type="checkbox" id="category-toggle" class="category-toggle-checkbox" hidden>
-                    <label for="category-toggle" class="category-header">Kategori <i class="fa fa-list"></i></label>
-                    <ul class="category-list">
-                        @foreach ($kategori as $row)
-                        <li><a href="{{ route('produk.kategori', $row->id) }}">{{ $row->nama_kategori }}</a></li>
-                        @endforeach
-                    </ul>
+        <div class="container nav-layout">
+            <div class="nav-left">
+                <div class="header-logo">
+                    <a class="logo" href="{{ route('beranda') }}">
+                        <img src="{{ asset('image/warso.jpeg') }}" alt="WarsoFarm Logo">
+                    </a>
                 </div>
-                @else
-                <div class="category-nav show-on-click">
-                    <input type="checkbox" id="category-toggle" class="category-toggle-checkbox" hidden>
-                    <label for="category-toggle" class="category-header">Kategori <i class="fa fa-list"></i></label>
-                    <ul class="category-list">
-                        @foreach ($kategori as $row)
-                        <li><a href="{{ route('produk.kategori', $row->id) }}">{{ $row->nama_kategori }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-                <!-- /category nav -->
-                @endif
+            </div>
 
-                <!-- menu nav -->
-                <div class="menu-nav">
-                    <span class="menu-header">Menu <i class="fa fa-bars"></i></span>
-                    <ul class="menu-list">
-                        <li><a href="{{ route('beranda') }}"><i class="fa fa-home"></i>Beranda</a></li>
-                        <li><a href="{{ route('produk.all') }}"><i class="fa fa-cutlery"></i>Menu</a></li>
-                        <li><a href="{{ route('paketan') }}"><i class="fa fa-th-large"></i>Paketan</a></li>
-                        <li><a href="{{ route('lokasi') }}"><i class="fa fa-map-marker"></i>Lokasi</a></li>
-                        <li><a href="{{ route('hubungi') }}"><i class="fa fa-phone"></i>Hubungi Kami</a></li>
-                    </ul>
-                </div>
-                <!-- menu nav -->
+            <div class="nav-card">
+                <div id="responsive-nav">
+                    <div class="navigation-center">
+                        @php
+                        $kategori = DB::table('kategori')
+                            ->orderBy('nama_kategori', 'asc')
+                            ->get();
+                        @endphp
+                        @if (request()->segment(1) == '' || request()->segment(1) == 'beranda')
+                        <div class="category-nav">
+                            <input type="checkbox" id="category-toggle" class="category-toggle-checkbox" hidden>
+                            <label for="category-toggle" class="category-header">Kategori <i class="fa fa-list"></i></label>
+                            <ul class="category-list">
+                                @foreach ($kategori as $row)
+                                <li><a href="{{ route('produk.kategori', $row->id) }}">{{ $row->nama_kategori }}</a></li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @else
+                        <div class="category-nav show-on-click">
+                            <input type="checkbox" id="category-toggle" class="category-toggle-checkbox" hidden>
+                            <label for="category-toggle" class="category-header">Kategori <i class="fa fa-list"></i></label>
+                            <ul class="category-list">
+                                @foreach ($kategori as $row)
+                                <li><a href="{{ route('produk.kategori', $row->id) }}">{{ $row->nama_kategori }}</a></li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @endif
 
+                        <div class="menu-nav">
+                            <span class="menu-header">Menu <i class="fa fa-bars"></i></span>
+                            <ul class="menu-list">
+                                <li><a href="{{ route('beranda') }}"><i class="fa fa-home"></i>Beranda</a></li>
+                                <li><a href="{{ route('produk.all') }}"><i class="fa fa-cutlery"></i>Menu</a></li>
+                                <li><a href="{{ route('paketan') }}"><i class="fa fa-th-large"></i>Paketan</a></li>
+                                <li><a href="{{ route('lokasi') }}"><i class="fa fa-map-marker"></i>Lokasi</a></li>
+                                <li><a href="{{ route('hubungi') }}"><i class="fa fa-phone"></i>Hubungi Kami</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <ul class="header-btns">
+                    @php
+                        $cartCount = 0;
+                        if (Auth::check()) {
+                            $customer = \App\Models\Customer::where('user_id', Auth::id())->first();
+                            if ($customer) {
+                                $pendingOrder = \App\Models\Order::where('customer_id', $customer->id)
+                                    ->where('status', 'pending')
+                                    ->first();
+                                if ($pendingOrder) {
+                                    $cartCount = $pendingOrder->orderItems()->sum('quantity');
+                                }
+                            }
+                        }
+                    @endphp
+                    <li class="header-cart">
+                        <a href="{{ route('order.cart') }}">
+                            <div class="header-btns-icon">
+                                <i class="fa fa-shopping-cart"></i>
+                                <span class="qty">{{ $cartCount }}</span>
+                            </div>
+                            <strong class="text-uppercase">Keranjang</strong>
+                        </a>
+                    </li>
+                    @if (Auth::check())
+                    @php
+                        $profileImage = asset('storage/img-user/img-default.jpg');
+                        if (Auth::user()->foto) {
+                            if (filter_var(Auth::user()->foto, FILTER_VALIDATE_URL)) {
+                                $profileImage = Auth::user()->foto;
+                            } else {
+                                $userPath = public_path('storage/img-user/' . Auth::user()->foto);
+                                $customerPath = public_path('storage/img-customer/' . Auth::user()->foto);
+                                if (file_exists($userPath)) {
+                                    $profileImage = asset('storage/img-user/' . Auth::user()->foto);
+                                } elseif (file_exists($customerPath)) {
+                                    $profileImage = asset('storage/img-customer/' . Auth::user()->foto);
+                                }
+                            }
+                        }
+                    @endphp
+                    <li class="header-account dropdown default-dropdown" style="position: relative;">
+                        <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                            <div class="header-btns-icon">
+                                <img src="{{ $profileImage }}" alt="{{ Auth::user()->nama }}" class="user-avatar">
+                            </div>
+                            <strong class="text-uppercase">{{ Auth::user()->nama }}<i class="fa fa-caret-down"></i></strong>
+                        </a>
+                        <ul class="custom-menu">
+                            <li><a href="{{ route('customer.akun', ['id' => Auth::user()->id]) }}"><i class="fa fa-user-o"></i> Akun Saya</a></li>
+                            <li><a href="{{ route('order.history') }}"><i class="fa fa-check"></i> History</a></li>
+                            <li>
+                                <a href="javascript:void(0)" onclick="event.preventDefault(); document.getElementById('keluar-app').submit();"><i class="fa fa-power-off"></i> Keluar</a>
+                                <form id="keluar-app" action="{{ route('logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                    @else
+                    <li class="header-account dropdown default-dropdown">
+                        <a href="{{ route('auth.redirect') }}" class="main-btn">Login</a>
+                    </li>
+                    @endif
+                </ul>
             </div>
         </div>
         <!-- /container -->
@@ -291,72 +234,43 @@
     @endif
 
     @if (request()->segment(1) == '' || request()->segment(1) == 'beranda')
-    <div id="home" class="home-hero">
-        <div class="container">
-            <div class="hero-banner">
-                    <div class="hero-banner-copy">
-                        <span class="hero-tag">Warso Farm Favorites</span>
-                        <h1>Paket Bakar Keluarga & Sajian Makanan</h1>
-                        <p>Nikmati hidangan bakar otentik dengan sambal khas nusantara dan sajian makanan lezat untuk seluruh keluarga.</p>
-                        <a href="{{ route('produk.all') }}" class="primary-btn">Pesan Sekarang</a>
-                    </div>
-                <div class="hero-banner-items">
-                    <div class="hero-banner-item">Paket Nasi Bakar</div>
-                    <div class="hero-banner-item">Menu Makanan</div>
-                    <div class="hero-banner-item">Promo Harian</div>
-                </div>
-            </div>
-            <div id="home-slick" class="home-slider">
-                <div class="hero-slide">
-                    <div class="hero-slide-image">
-                        <img src="{{ asset('frontend/banner/Gurame Bakar(banner04).png') }}" alt="Gurame Bakar Spesial">
-                    </div>
-                    <div class="hero-slide-content">
-                        <span class="hero-tag">Restoran Khas Bakar</span>
-                        <h1>Santapan Bakar & Sambal Pilihan</h1>
-                        <p>Rasakan suasana restoran kami dengan hidangan hangat dari dapur, tepat untuk makan bersama keluarga dan teman.</p>
-                        <a href="{{ route('produk.all') }}" class="primary-btn">Lihat Menu</a>
-                    </div>
-                </div>
-                <div class="hero-slide">
-                    <div class="hero-slide-image">
-                        <img src="{{ asset('frontend/banner/Ayam Bakar(banner01).jpg') }}" alt="Ayam Bakar">
-                    </div>
-                    <div class="hero-slide-content">
-                        <span class="hero-tag">Menu Spesial Harian</span>
-                        <h1>Ayam Bakar Pedas Mantap</h1>
-                        <p>Menu ayam bakar terbaik dengan bumbu pekat, sempurna untuk penggemar pedas.</p>
-                        <a href="{{ route('produk.all') }}" class="primary-btn">Lihat Menu</a>
-                    </div>
-                </div>
-                <!-- removed: Ayam Bumbu Pecak slide (used only on lokasi page) -->
-            </div>
-            <div class="promo-section">
-                <h2 class="promo-title">Promo Menarik</h2>
-                <div class="promo-cards">
-                    <div class="promo-card">
-                        <div class="promo-image">
-                            <img src="{{ asset('frontend/banner/Gurame Bakar(banner04).png') }}" alt="Promo 1">
-                        </div>
-                        <div class="promo-content">
-                            <h3>Paket Gurame Bakar Spesial</h3>
-                            <p>Rasakan cita rasa ikan gurame bakar dengan sambal khas nusantara.</p>
-                        </div>
-                    </div>
-                    <div class="promo-card">
-                        <div class="promo-image">
-                            <img src="{{ asset('frontend/banner/Ayam Bakar(banner01).jpg') }}" alt="Promo 2">
-                        </div>
-                        <div class="promo-content">
-                            <h3>Ayam Bakar Pedas Mantap</h3>
-                            <p>Menu ayam bakar terbaik dengan bumbu pekat, sempurna untuk makan siang dan malam.</p>
-                        </div>
-                    </div>
-                    <!-- removed promo card with banner02 (ke-2 image used only on lokasi page) -->
-                </div>
+    <section id="hero-promo-banner" class="hero-promo-banner">
+        <div class="hero-promo-bg" style="background-image:url('{{ asset('image/kolam_ikan.jpg') }}');"></div>
+        <div class="hero-promo-overlay"></div>
+        <div class="container hero-promo-inner">
+            <div class="hero-promo-copy">
+                <span class="hero-promo-label">Promo Baru</span>
+                <h1>Warso Farm Spesial: Paket Bakar + Minuman Segar</h1>
+                <p>Dapatkan hidangan bakar pilihan dengan minuman segar dan harga spesial. Ayo pesan sekarang, sebelum kehabisan!</p>
+                <a href="{{ route('produk.all') }}" class="btn btn-primary hero-promo-btn">Pesan Sekarang</a>
             </div>
         </div>
-    </div>
+    </section>
+
+    <section class="promo-image-row">
+        <div class="container">
+            <div class="promo-image-cards">
+                <article class="promo-image-card">
+                    <div class="promo-image-card-thumb">
+                        <img src="{{ asset('frontend/banner/Gurame Bakar(banner04).png') }}" alt="Paket Gurame Bakar Spesial">
+                    </div>
+                    <div class="promo-image-card-body">
+                        <h3>Paket Gurame Bakar Spesial</h3>
+                        <p>Rasakan cita rasa ikan gurame bakar dengan sambal khas nusantara.</p>
+                    </div>
+                </article>
+                <article class="promo-image-card">
+                    <div class="promo-image-card-thumb">
+                        <img src="{{ asset('frontend/banner/Ayam Bakar(banner01).jpg') }}" alt="Ayam Bakar Pedas Mantap">
+                    </div>
+                    <div class="promo-image-card-body">
+                        <h3>Ayam Bakar Pedas Mantap</h3>
+                        <p>Menu ayam bakar terbaik dengan bumbu pekat dan sambal lezat.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
     @endif
 
     <!-- section -->

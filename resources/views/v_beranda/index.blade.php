@@ -54,7 +54,7 @@
                         <form action="{{ route('order.addToCart', $row->id) }}" method="post"
                             style="display: inline-block;" title="Pesan Ke Aplikasi">
                             @csrf
-                            <button type="button" class="primary-btn add-to-cart" onclick="event.preventDefault(); window.location.href='{{ route('order.addToCart.get', $row->id) }}';"><i
+                            <button type="submit" class="primary-btn add-to-cart"><i
                                     class="fa fa-shopping-cart"></i> Pesan</button>
                         </form>
                     </div>

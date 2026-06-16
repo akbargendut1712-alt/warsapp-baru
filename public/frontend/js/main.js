@@ -17,8 +17,10 @@
     // Toggle the open class based on checkbox state
     if (isChecked) {
       list.addClass('open');
+      catNav.addClass('open');
     } else {
       list.removeClass('open');
+      catNav.removeClass('open');
     }
   });
 
@@ -30,13 +32,18 @@
     var catNav = $(this).closest('.category-nav');
     var checkbox = catNav.find('.category-toggle-checkbox');
     var list = catNav.find('.category-list');
-    
-    // Toggle checkbox which will trigger the change event above
-    if (checkbox.length) {
-      checkbox.prop('checked', !checkbox.prop('checked')).trigger('change');
+    var isOpen = list.hasClass('open');
+
+    if (isOpen) {
+      checkbox.prop('checked', false);
+      list.removeClass('open');
+      catNav.removeClass('open');
     } else {
-      // Fallback: toggle class directly if no checkbox
-      list.toggleClass('open');
+      $('#responsive-nav .category-nav').removeClass('open').find('.category-list').removeClass('open');
+      $('#responsive-nav .category-toggle-checkbox').prop('checked', false);
+      checkbox.prop('checked', true);
+      list.addClass('open');
+      catNav.addClass('open');
     }
   });
 

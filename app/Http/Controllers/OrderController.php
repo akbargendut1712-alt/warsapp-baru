@@ -73,7 +73,11 @@ class OrderController extends Controller
         $quantity = (int) $request->input('quantity', 1);
         $quantity = $quantity > 0 ? $quantity : 1;
 
-        $customer = Customer::where('user_id', Auth::id())->first(); 
+        $customer = Customer::firstOrCreate(
+            ['user_id' => Auth::id()],
+            ['google_id' => null, 'google_token' => null]
+        );
+
         $produk = Produk::findOrFail($id); 
 
         $order = Order::firstOrCreate( 

@@ -74,6 +74,18 @@ class CustomerController extends Controller
                     $registeredUser->foto = $avatarFileName;
                     $registeredUser->save();
                 }
+
+                // Pastikan data customer ada untuk user yang sudah terdaftar
+                if ($registeredUser->role == 2) {
+                    Customer::firstOrCreate(
+                        ['user_id' => $registeredUser->getKey()],
+                        [
+                            'google_id' => $socialUser->getId(),
+                            'google_token' => data_get($socialUser, 'token'),
+                        ]
+                    );
+                }
+
                 // Jika email sudah terdaftar, langsung login
                 Auth::login($registeredUser);
             }

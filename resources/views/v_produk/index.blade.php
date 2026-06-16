@@ -67,7 +67,7 @@
                             <a href="{{ route('produk.detail', $row->id) }}" title="Detail Produk"> 
                                 <button type="button" class="main-btn icon-btn"><i class="fa fa-search-plus"></i></button> 
                             </a> 
-                            <button type="button" class="primary-btn add-to-cart" onclick="event.preventDefault(); var q = document.getElementById('quantity-{{ $row->id }}').value || 1; window.location.href='{{ route('order.addToCart.get', $row->id) }}?quantity='+q;"><i class="fa fa-shopping-cart"></i> Pesan</button> 
+                            <button type="submit" class="primary-btn add-to-cart"><i class="fa fa-shopping-cart"></i> Pesan</button> 
                         </div>
                     </form>
                 </div> 

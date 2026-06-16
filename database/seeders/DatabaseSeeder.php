@@ -6,6 +6,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\Kategori;
+use App\Models\Produk;
 
 class DatabaseSeeder extends Seeder
 {
@@ -14,32 +15,605 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'nama' => 'Administrator',
-            'email' => 'admin@admin.com',
-            'role' => '1',
-            'status' => 1,
-            'hp' => '0812345678901',
-            'password' => bcrypt('P@55word'),
-        ]);
-        User::create([
-            'nama' => 'Sopian Aji',
-            'email' => 'sopianaji@admin.com',
-            'role' => '0',
-            'status' => 1,
-            'hp' => '0812345678902',
-            'password' => bcrypt('P@55word'),
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@admin.com'],
+            [
+                'nama' => 'Administrator',
+                'role' => '1',
+                'status' => 1,
+                'hp' => '0812345678901',
+                'password' => bcrypt('P@55word'),
+            ]
+        );
+        User::firstOrCreate(
+            ['email' => 'sopianaji@admin.com'],
+            [
+                'nama' => 'Sopian Aji',
+                'role' => '0',
+                'status' => 1,
+                'hp' => '0812345678902',
+                'password' => bcrypt('P@55word'),
+            ]
+        );
 
         #data kategori
-        Kategori::create([
-            'nama_kategori' => 'Jus',
-        ]);
-        Kategori::create([
-            'nama_kategori' => 'Minuman Panas',
-        ]);
-        Kategori::create([
-            'nama_kategori' => 'Minuman Dingin',
-        ]);
+        $kategoriJus = Kategori::firstOrCreate(['nama_kategori' => 'Jus']);
+        $kategoriMakanan = Kategori::firstOrCreate(['nama_kategori' => 'Makanan']);
+        $kategoriMinumanPanas = Kategori::firstOrCreate(['nama_kategori' => 'Minuman Panas']);
+        $kategoriMinumanDingin = Kategori::firstOrCreate(['nama_kategori' => 'Minuman Dingin']);
+        $kategoriMenuBuah = Kategori::firstOrCreate(['nama_kategori' => 'Menu Buah']);
+
+        $menuMakanan = [
+            [
+                'nama_produk' => 'Gurame Bakar',
+                'kategori_id' => $kategoriMakanan->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Ikan gurame bakar dengan bumbu manis pedas khas Warso, lengkap dengan sambal dan lalapan segar.',
+                'harga' => 75000,
+                'stok' => 25,
+                'berat' => 500,
+                'foto' => 'Gurame Bakar.png',
+            ],
+            [
+                'nama_produk' => 'Gurame Goreng',
+                'kategori_id' => $kategoriMakanan->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Gurame goreng renyah dengan taburan rempah, disajikan dengan sambal istimewa dan nasi hangat.',
+                'harga' => 75000,
+                'stok' => 20,
+                'berat' => 500,
+                'foto' => 'Gurame Goreng.jpg',
+            ],
+            [
+                'nama_produk' => 'Ikan Nila Pecak',
+                'kategori_id' => $kategoriMakanan->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Nila bakar dengan sambal pecak segar, pedas asam yang pas untuk makan bersama keluarga.',
+                'harga' => 35000,
+                'stok' => 30,
+                'berat' => 350,
+                'foto' => 'Ikan Nila Pecak.jpg',
+            ],
+            [
+                'nama_produk' => 'Ayam Bakar',
+                'kategori_id' => $kategoriMakanan->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Ayam bakar bumbu kecap manis dan pedas, empuk di dalam dan wangi bumbu bakar khas Warso.',
+                'harga' => 35000,
+                'stok' => 35,
+                'berat' => 350,
+                'foto' => 'Ayam Bakar.jpg',
+            ],
+            [
+                'nama_produk' => 'Ayam Goreng',
+                'kategori_id' => $kategoriMakanan->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Ayam goreng gurih renyah dengan bumbu tradisional, cocok disajikan panas bersama sambal cobek.',
+                'harga' => 35000,
+                'stok' => 35,
+                'berat' => 350,
+                'foto' => 'Ayam Goreng.jpg',
+            ],
+            [
+                'nama_produk' => 'Ayam Bumbu Pecak',
+                'kategori_id' => $kategoriMakanan->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Ayam dengan bumbu pecak khas, terasa segar dan pedas, lengkap dengan irisan tomat dan daun kemangi.',
+                'harga' => 35000,
+                'stok' => 30,
+                'berat' => 350,
+                'foto' => 'Ayam Bumbu Pecak.jpg',
+            ],
+        ];
+
+        $menuJus = [
+            [
+                'nama_produk' => 'Jus Alpukat',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus alpukat segar dengan sentuhan susu dan gula jawa, cocok untuk pelepas dahaga.',
+                'harga' => 25000,
+                'stok' => 25,
+                'berat' => 350,
+                'foto' => 'Jus Alpukat.jpg',
+            ],
+            [
+                'nama_produk' => 'Jus Durian',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus durian kental dengan aroma lembut, dibuat dari buah pilihan dan gula alami.',
+                'harga' => 25000,
+                'stok' => 25,
+                'berat' => 350,
+                'foto' => 'Jus Durian.jpg',
+            ],
+            [
+                'nama_produk' => 'Jus Buah Naga',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus buah naga segar, manis dan sehat, dibuat langsung dari buah asli tanpa pengawet.',
+                'harga' => 25000,
+                'stok' => 25,
+                'berat' => 350,
+                'foto' => 'Jus Buah Naga.jpg',
+            ],
+            [
+                'nama_produk' => 'Jus Mangga',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus mangga matang manis, segar dan alami, cocok untuk minuman santai sehari-hari.',
+                'harga' => 25000,
+                'stok' => 25,
+                'berat' => 350,
+                'foto' => 'Jus Mangga.jpg',
+            ],
+            [
+                'nama_produk' => 'Jus Sirsak',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus sirsak segar dengan rasa manis agak asam, kaya vitamin dan cocok untuk kesehatan.',
+                'harga' => 25000,
+                'stok' => 25,
+                'berat' => 350,
+                'foto' => 'Jus Sirsak.jpg',
+            ],
+            [
+                'nama_produk' => 'Jus Strawberry',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus strawberry manis asam, cocok untuk pencinta buah berry segar.',
+                'harga' => 25000,
+                'stok' => 25,
+                'berat' => 350,
+                'foto' => 'Jus Strawberry.jpg',
+            ],
+            [
+                'nama_produk' => 'Jus Jeruk',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus jeruk segar dan asam manis, dibuat langsung dari jeruk pilihan untuk kesegaran maksimal.',
+                'harga' => 25000,
+                'stok' => 25,
+                'berat' => 350,
+                'foto' => 'Jus Jeruk.jpg',
+            ],
+            [
+                'nama_produk' => 'Jus Jambu',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus jambu segar dengan rasa manis alami, kaya vitamin C dan serat.',
+                'harga' => 20000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Jus Jambu.png',
+            ],
+            [
+                'nama_produk' => 'Jus Tomat',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus tomat segar, ringan dan menyegarkan, cocok untuk dinikmati kapan saja.',
+                'harga' => 20000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Jus Tomat.jpg',
+            ],
+            [
+                'nama_produk' => 'Jus Timun',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus timun dingin dan menyegarkan, ideal untuk pelepas dahaga di cuaca panas.',
+                'harga' => 20000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Jus Timun.png',
+            ],
+            [
+                'nama_produk' => 'Jus Lemon',
+                'kategori_id' => $kategoriJus->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jus lemon asam segar dengan aroma citrus, cocok sebagai minuman menyegarkan.',
+                'harga' => 20000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Jus Lemon.webp',
+            ],
+        ];
+
+        $menuMinumanPanas = [
+            [
+                'nama_produk' => 'Drip Warso',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Kopi drip premium Warso yang diseduh dengan air panas sempurna, menghasilkan rasa yang kaya dan aromatis.',
+                'harga' => 20000,
+                'stok' => 25,
+                'berat' => 200,
+                'foto' => 'Drip Warso.jpg',
+            ],
+            [
+                'nama_produk' => 'Jeruk Manis Panas',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Minuman jeruk manis yang disajikan dalam kondisi panas, segar dan menyegarkan.',
+                'harga' => 20000,
+                'stok' => 25,
+                'berat' => 250,
+                'foto' => 'Jeruk Manis Panas.jpg',
+            ],
+            [
+                'nama_produk' => 'Jeruk Nipis Panas',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Minuman jeruk nipis panas yang segar dan asam, cocok untuk pelepas dahaga.',
+                'harga' => 18000,
+                'stok' => 25,
+                'berat' => 250,
+                'foto' => 'Jeruk Nipis Panas.png',
+            ],
+            [
+                'nama_produk' => 'Cappuccino',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Cappuccino kental dengan buih susu yang lembut, sempurna untuk menemani pagi atau sore Anda.',
+                'harga' => 15000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Cappucino Panas.jpg',
+            ],
+            [
+                'nama_produk' => 'Milo',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Milo panas dengan rasa cokelat yang lezat, minuman favorit untuk segala usia.',
+                'harga' => 15000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Milo Panas.jpg',
+            ],
+            [
+                'nama_produk' => 'Kopi Mix',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Kopi mix dengan susu dan gula, kombinasi sempurna rasa kopi dan kelembutan susu.',
+                'harga' => 15000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Kopi Mix Panas.jpg',
+            ],
+            [
+                'nama_produk' => 'Kopi Susu',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Kopi susu hangat dengan aroma kopi yang nikmat, cocok dinikmati saat santai.',
+                'harga' => 15000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Kopi Susu Panas.webp',
+            ],
+            [
+                'nama_produk' => 'Teh Susu',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Teh susu panas yang lembut dan manis, minuman tradisional yang selalu favorit.',
+                'harga' => 15000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Teh Susu Panas.jpg',
+            ],
+            [
+                'nama_produk' => 'Teh Tarik',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Teh tarik premium dengan teknik tarik yang sempurna, menghasilkan buih halus yang nikmat.',
+                'harga' => 15000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Teh Tarik Panas.jpg',
+            ],
+            [
+                'nama_produk' => 'Kopi Hitam',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Kopi hitam murni tanpa tambahan, untuk pecinta kopi asli yang kuat dan nikmat.',
+                'harga' => 10000,
+                'stok' => 35,
+                'berat' => 250,
+                'foto' => 'Kopi Hitam Panas.jpg',
+            ],
+            [
+                'nama_produk' => 'Teh Tawar',
+                'kategori_id' => $kategoriMinumanPanas->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Teh tawar panas yang sederhana dan menyegarkan, cocok menemani makanan apa pun.',
+                'harga' => 3000,
+                'stok' => 50,
+                'berat' => 250,
+                'foto' => 'Teh Tawar Panas.jpg',
+            ],
+        ];
+
+        foreach ($menuMakanan as $item) {
+            Produk::firstOrCreate([
+                'nama_produk' => $item['nama_produk'],
+            ], $item);
+        }
+
+        foreach ($menuJus as $item) {
+            Produk::firstOrCreate([
+                'nama_produk' => $item['nama_produk'],
+            ], $item);
+        }
+
+        $menuMinumanDingin = [
+            [
+                'nama_produk' => 'Es Jeruk Manis',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es jeruk manis dingin dengan potongan jeruk segar, minuman sempurna untuk melepas dahaga.',
+                'harga' => 20000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Jeruk Manis.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Jeruk Nipis',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es jeruk nipis segar dengan rasa asam manis, cocok untuk menghilangkan panas.',
+                'harga' => 20000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Jeruk Nipis.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Pala',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es pala manis dan harum, minuman dingin khas yang menyegarkan.',
+                'harga' => 15000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Pala.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Mangga',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es mangga dengan rasa buah asli yang manis dan segar, sempurna untuk cuaca panas.',
+                'harga' => 15000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Mangga.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Cappuccino',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es cappuccino dingin dengan busa kopi lembut dan rasa kopi premium.',
+                'harga' => 18000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Cappuccino.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Milo',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es Milo dingin kaya cokelat, cocok untuk anak-anak dan penggemar Milo.',
+                'harga' => 18000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Milo.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Lemon Tea',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es lemon tea segar dengan perpaduan teh dan lemon, minuman dingin yang menyegarkan.',
+                'harga' => 18000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Lemon Tea.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Kopi Mix',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es kopi mix dingin dengan perpaduan kopi dan susu yang lezat.',
+                'harga' => 18000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Kopi Mix.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Teh Tarik',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es teh tarik dingin dengan busa teh yang creamy dan rasa manis pas.',
+                'harga' => 18000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Teh Tarik.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Kopi Hitam',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es kopi hitam dingin pekat dan segar, pilihan untuk pecinta kopi sejati.',
+                'harga' => 13000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Kopi Hitam.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Teh Manis',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es teh manis dingin dengan rasa teh segar dan gula yang pas.',
+                'harga' => 10000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Teh Manis.jpg',
+            ],
+            [
+                'nama_produk' => 'Es Teh Tawar',
+                'kategori_id' => $kategoriMinumanDingin->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Es teh tawar dingin, sederhana dan menyegarkan tanpa tambahan gula.',
+                'harga' => 5000,
+                'stok' => 30,
+                'berat' => 300,
+                'foto' => 'Es Teh Tawar.jpg',
+            ],
+        ];
+
+        foreach ($menuMinumanPanas as $item) {
+            Produk::firstOrCreate([
+                'nama_produk' => $item['nama_produk'],
+            ], $item);
+        }
+
+        $menuBuah = [
+            [
+                'nama_produk' => 'Alpukat Aligator',
+                'kategori_id' => $kategoriMenuBuah->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Alpukat aligator segar dengan daging lembut, cocok untuk salad dan kreasi buah segar.',
+                'harga' => 35000,
+                'stok' => 20,
+                'berat' => 500,
+                'foto' => 'Alpukat Aligator.jpg',
+            ],
+            [
+                'nama_produk' => 'Buah Naga',
+                'kategori_id' => $kategoriMenuBuah->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Buah naga segar dengan daging manis dan tekstur renyah, ideal untuk minuman dan camilan sehat.',
+                'harga' => 25000,
+                'stok' => 25,
+                'berat' => 500,
+                'foto' => 'Buah Naga.jpg',
+            ],
+            [
+                'nama_produk' => 'Durian Lokal',
+                'kategori_id' => $kategoriMenuBuah->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Durian lokal pilihan dengan isi tebal dan aroma khas, sempurna untuk pencinta buah durian.',
+                'harga' => 60000,
+                'stok' => 12,
+                'berat' => 1000,
+                'foto' => 'Durian Lokal.png',
+            ],
+            [
+                'nama_produk' => 'Durian Monthong',
+                'kategori_id' => $kategoriMenuBuah->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Durian monthong manis dengan daging tebal dan tekstur lembut, premium untuk sajian buah.',
+                'harga' => 125000,
+                'stok' => 10,
+                'berat' => 1000,
+                'foto' => 'Durian Monthong.jpg',
+            ],
+            [
+                'nama_produk' => 'Jambu Jamaika',
+                'kategori_id' => $kategoriMenuBuah->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jambu jamaika segar dengan rasa manis sedikit asam, cocok untuk jus dan camilan sehat.',
+                'harga' => 30000,
+                'stok' => 20,
+                'berat' => 500,
+                'foto' => 'Jambu Jamaika.jpg',
+            ],
+            [
+                'nama_produk' => 'Jeruk Limau',
+                'kategori_id' => $kategoriMenuBuah->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Jeruk limau segar dengan aroma citrus kuat, ideal untuk minuman dan sajian segar.',
+                'harga' => 18000,
+                'stok' => 20,
+                'berat' => 500,
+                'foto' => 'Jeruk Limau.png',
+            ],
+            [
+                'nama_produk' => 'Manggis Jengal',
+                'kategori_id' => $kategoriMenuBuah->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Manggis jengal segar dengan kulit tebal dan daging buah manis, pilihan buah tropis berkualitas.',
+                'harga' => 30000,
+                'stok' => 20,
+                'berat' => 500,
+                'foto' => 'Manggis Jengal.jpg',
+            ],
+            [
+                'nama_produk' => 'Manggis Wanayasa',
+                'kategori_id' => $kategoriMenuBuah->id,
+                'user_id' => 1,
+                'status' => 1,
+                'detail' => 'Manggis Wanayasa manis dan segar, cocok sebagai buah pencuci mulut atau sajian keluarga.',
+                'harga' => 35000,
+                'stok' => 20,
+                'berat' => 500,
+                'foto' => 'Manggis Wanayasa.jpeg',
+            ],
+        ];
+
+        foreach ($menuBuah as $item) {
+            Produk::firstOrCreate([
+                'nama_produk' => $item['nama_produk'],
+            ], $item);
+        }
+
+        foreach ($menuMinumanDingin as $item) {
+            Produk::firstOrCreate([
+                'nama_produk' => $item['nama_produk'],
+            ], $item);
+        }
     }
 }
