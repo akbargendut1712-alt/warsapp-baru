@@ -234,12 +234,10 @@
     @endif
 
     @if (request()->segment(1) == '' || request()->segment(1) == 'beranda')
-    <section id="hero-promo-banner" class="hero-promo-banner" style="position:relative; overflow:hidden;">
-        <video id="hero-banner-video" autoplay muted loop playsinline style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;">
-            <source src="{{ asset('videos/test.mp4') }}" type="video/mp4">
-        </video>
-        <div class="hero-promo-overlay" style="position:absolute; inset:0; z-index:1;"></div>
-        <div class="container hero-promo-inner" style="position:relative; z-index:2;">
+    <section id="hero-promo-banner" class="hero-promo-banner">
+        <div class="hero-promo-bg" style="background-image:url('{{ asset('image/kolam_ikan.jpg') }}');"></div>
+        <div class="hero-promo-overlay"></div>
+        <div class="container hero-promo-inner">
             <div class="hero-promo-copy">
                 <span class="hero-promo-label">Promo Baru</span>
                 <h1>Warso Farm Spesial: Paket Bakar + Minuman Segar</h1>
