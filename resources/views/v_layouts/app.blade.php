@@ -234,15 +234,21 @@
     @endif
 
     @if (request()->segment(1) == '' || request()->segment(1) == 'beranda')
-    <section id="hero-promo-banner" class="hero-promo-banner">
-        <div class="hero-promo-bg" style="background-image:url('{{ asset('image/kolam_ikan.jpg') }}');"></div>
-        <div class="hero-promo-overlay"></div>
-        <div class="container hero-promo-inner">
+    <section id="hero-promo-banner" class="hero-promo-banner" style="position:relative; overflow:hidden;">
+        <div id="hero-video-banner" style="position:absolute; inset:0; overflow:hidden; z-index:0;">
+            <video id="hero-banner-video" autoplay muted loop playsinline style="width:100%; height:100%; object-fit:cover;">
+                <source src="{{ asset('videos/test.mp4') }}" type="video/mp4">
+            </video>
+        </div>
+        <div id="hero-image-banner" class="hero-promo-bg" style="background-image:url('{{ asset('image/kolam_ikan.jpg') }}'); position:absolute; inset:0; z-index:0; display:none;"></div>
+        <div class="hero-promo-overlay" style="position:absolute; inset:0; z-index:1;"></div>
+        <div class="container hero-promo-inner" style="position:relative; z-index:2;">
             <div class="hero-promo-copy">
                 <span class="hero-promo-label">Promo Baru</span>
                 <h1>Warso Farm Spesial: Paket Bakar + Minuman Segar</h1>
                 <p>Dapatkan hidangan bakar pilihan dengan minuman segar dan harga spesial. Ayo pesan sekarang, sebelum kehabisan!</p>
                 <a href="{{ route('produk.all') }}" class="btn btn-primary hero-promo-btn">Pesan Sekarang</a>
+                <button id="hero-restore-button" type="button" class="btn btn-secondary hero-promo-btn" style="margin-left:10px;">Kembali ke Semula</button>
             </div>
         </div>
     </section>
@@ -540,6 +546,21 @@
                     input.value = current;
                 });
             });
+
+            var heroRestoreBtn = document.getElementById('hero-restore-button');
+            var heroVideoBanner = document.getElementById('hero-video-banner');
+            var heroImageBanner = document.getElementById('hero-image-banner');
+            var heroBannerVideo = document.getElementById('hero-banner-video');
+
+            if (heroRestoreBtn && heroVideoBanner && heroImageBanner) {
+                heroRestoreBtn.addEventListener('click', function() {
+                    heroVideoBanner.style.display = 'none';
+                    heroImageBanner.style.display = 'block';
+                    if (heroBannerVideo) {
+                        heroBannerVideo.pause();
+                    }
+                });
+            }
 
             // Handle account dropdown toggle
             var accountDropdown = document.querySelector('.header-account.dropdown');
