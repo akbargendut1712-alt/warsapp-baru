@@ -8,7 +8,7 @@
     @endif
     <!-- errorEnd -->
 
-    <form action="{{ route('backend.login') }}" method="post">
+    <form action="{{ route('backend.authenticate') }}" method="post">
         @csrf
         <label>User</label><br>
         <input type="text" name="email" id="" value="{{old('email')}}" class="form-control @error('email') is-invalid @enderror" placeholder="Masukkan Email">

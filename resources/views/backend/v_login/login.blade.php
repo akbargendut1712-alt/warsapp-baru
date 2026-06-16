@@ -62,7 +62,7 @@
                     <!-- Form -->
                     <form
                         class="form-horizontal m-t-20"
-                        action="{{ route('backend.login') }}" method="post">
+                        action="{{ route('backend.authenticate') }}" method="post">
                         @csrf
                         <div class="row p-b-30">
                             <div class="col-12">
