@@ -1,1 +1,0 @@
-{"version":1,"defects":{"Tests\\Feature\\AddToCartTest::test_authenticated_customer_can_add_product_to_cart_via_get":8},"times":{"Tests\\Feature\\AddToCartTest::test_authenticated_customer_can_add_product_to_cart_via_get":0.093,"Tests\\Feature\\AddToCartTest::test_authenticated_customer_can_add_product_to_cart_via_post_and_total_price":0.007}}
